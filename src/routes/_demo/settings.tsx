@@ -124,7 +124,7 @@ function Settings() {
           Your data stays with you
         </h2>
         <p className="text-muted-foreground text-sm leading-7 mt-3">
-<p className="text-muted-foreground text-sm leading-7 mt-3">
+
           This is a demo, not secure production authentication. Customer records,
           transactions, your profile, and language are saved in this browser. Clearing browser data
           removes them. Other devices do not share this ledger.
