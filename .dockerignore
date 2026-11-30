@@ -1,0 +1,11 @@
+.git
+.jj
+node_modules
+.output
+dist
+.tanstack
+.nitro
+.wrangler
+.env*
+.dev.vars
+*.log
