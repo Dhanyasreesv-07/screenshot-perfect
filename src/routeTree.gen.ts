@@ -10,33 +10,118 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as DemoRouteRouteImport } from './routes/_demo/route'
+import { Route as LoginRouteImport } from './routes/login'
+import { Route as DemoSettingsRouteImport } from './routes/_demo/settings'
+import { Route as DemoTransactionsRouteImport } from './routes/_demo/transactions'
+import { Route as DemoVoiceRouteImport } from './routes/_demo/voice'
+import { Route as DemoCustomersIndexRouteImport } from './routes/_demo/customers.index'
+import { Route as DemoCustomersCustomerIdRouteImport } from './routes/_demo/customers.$customerId'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DemoRouteRoute = DemoRouteRouteImport.update({
+  id: '/_demo',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LoginRoute = LoginRouteImport.update({
+  id: '/login',
+  path: '/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DemoSettingsRoute = DemoSettingsRouteImport.update({
+  id: '/settings',
+  path: '/settings',
+  getParentRoute: () => DemoRouteRoute,
+} as any)
+const DemoTransactionsRoute = DemoTransactionsRouteImport.update({
+  id: '/transactions',
+  path: '/transactions',
+  getParentRoute: () => DemoRouteRoute,
+} as any)
+const DemoVoiceRoute = DemoVoiceRouteImport.update({
+  id: '/voice',
+  path: '/voice',
+  getParentRoute: () => DemoRouteRoute,
+} as any)
+const DemoCustomersIndexRoute = DemoCustomersIndexRouteImport.update({
+  id: '/customers/',
+  path: '/customers/',
+  getParentRoute: () => DemoRouteRoute,
+} as any)
+const DemoCustomersCustomerIdRoute = DemoCustomersCustomerIdRouteImport.update({
+  id: '/customers/$customerId',
+  path: '/customers/$customerId',
+  getParentRoute: () => DemoRouteRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/login': typeof LoginRoute
+  '/settings': typeof DemoSettingsRoute
+  '/transactions': typeof DemoTransactionsRoute
+  '/voice': typeof DemoVoiceRoute
+  '/customers/$customerId': typeof DemoCustomersCustomerIdRoute
+  '/customers/': typeof DemoCustomersIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/login': typeof LoginRoute
+  '/settings': typeof DemoSettingsRoute
+  '/transactions': typeof DemoTransactionsRoute
+  '/voice': typeof DemoVoiceRoute
+  '/customers/$customerId': typeof DemoCustomersCustomerIdRoute
+  '/customers': typeof DemoCustomersIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/_demo': typeof DemoRouteRouteWithChildren
+  '/login': typeof LoginRoute
+  '/_demo/settings': typeof DemoSettingsRoute
+  '/_demo/transactions': typeof DemoTransactionsRoute
+  '/_demo/voice': typeof DemoVoiceRoute
+  '/_demo/customers/$customerId': typeof DemoCustomersCustomerIdRoute
+  '/_demo/customers/': typeof DemoCustomersIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/login'
+    | '/settings'
+    | '/transactions'
+    | '/voice'
+    | '/customers/$customerId'
+    | '/customers/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/login'
+    | '/settings'
+    | '/transactions'
+    | '/voice'
+    | '/customers/$customerId'
+    | '/customers'
+  id:
+    | '__root__'
+    | '/'
+    | '/_demo'
+    | '/login'
+    | '/_demo/settings'
+    | '/_demo/transactions'
+    | '/_demo/voice'
+    | '/_demo/customers/$customerId'
+    | '/_demo/customers/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  DemoRouteRoute: typeof DemoRouteRouteWithChildren
+  LoginRoute: typeof LoginRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +133,82 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_demo': {
+      id: '/_demo'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof DemoRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/login': {
+      id: '/login'
+      path: '/login'
+      fullPath: '/login'
+      preLoaderRoute: typeof LoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_demo/settings': {
+      id: '/_demo/settings'
+      path: '/settings'
+      fullPath: '/settings'
+      preLoaderRoute: typeof DemoSettingsRouteImport
+      parentRoute: typeof DemoRouteRoute
+    }
+    '/_demo/transactions': {
+      id: '/_demo/transactions'
+      path: '/transactions'
+      fullPath: '/transactions'
+      preLoaderRoute: typeof DemoTransactionsRouteImport
+      parentRoute: typeof DemoRouteRoute
+    }
+    '/_demo/voice': {
+      id: '/_demo/voice'
+      path: '/voice'
+      fullPath: '/voice'
+      preLoaderRoute: typeof DemoVoiceRouteImport
+      parentRoute: typeof DemoRouteRoute
+    }
+    '/_demo/customers/': {
+      id: '/_demo/customers/'
+      path: '/customers'
+      fullPath: '/customers/'
+      preLoaderRoute: typeof DemoCustomersIndexRouteImport
+      parentRoute: typeof DemoRouteRoute
+    }
+    '/_demo/customers/$customerId': {
+      id: '/_demo/customers/$customerId'
+      path: '/customers/$customerId'
+      fullPath: '/customers/$customerId'
+      preLoaderRoute: typeof DemoCustomersCustomerIdRouteImport
+      parentRoute: typeof DemoRouteRoute
+    }
   }
 }
 
+interface DemoRouteRouteChildren {
+  DemoSettingsRoute: typeof DemoSettingsRoute
+  DemoTransactionsRoute: typeof DemoTransactionsRoute
+  DemoVoiceRoute: typeof DemoVoiceRoute
+  DemoCustomersCustomerIdRoute: typeof DemoCustomersCustomerIdRoute
+  DemoCustomersIndexRoute: typeof DemoCustomersIndexRoute
+}
+
+const DemoRouteRouteChildren: DemoRouteRouteChildren = {
+  DemoSettingsRoute: DemoSettingsRoute,
+  DemoTransactionsRoute: DemoTransactionsRoute,
+  DemoVoiceRoute: DemoVoiceRoute,
+  DemoCustomersCustomerIdRoute: DemoCustomersCustomerIdRoute,
+  DemoCustomersIndexRoute: DemoCustomersIndexRoute,
+}
+
+const DemoRouteRouteWithChildren = DemoRouteRoute._addFileChildren(
+  DemoRouteRouteChildren,
+)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  DemoRouteRoute: DemoRouteRouteWithChildren,
+  LoginRoute: LoginRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

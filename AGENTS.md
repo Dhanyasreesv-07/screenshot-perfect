@@ -28,3 +28,10 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Application architecture
+- Use a browser-only demo route gate with a tab-scoped session; this prototype is explicitly not production authentication.
+- Keep versioned local ledger persistence and business calculations in browser-safe modules, separate from page presentation, to enable a future backend adapter.
+- Derive balances from transactions rather than storing mutable totals, so edits and deletions cannot leave stale balances.
+- Centralize interface translations and recognition locale mapping; persisted language is independent of the login session.
+- Speech recognition proposes an editable transaction and never writes to storage; explicit confirmation owns every transaction save.

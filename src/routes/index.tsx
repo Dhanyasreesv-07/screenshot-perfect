@@ -1,23 +1,27 @@
-import { createFileRoute } from "@tanstack/react-router";
-
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
+import { createFileRoute, redirect } from "@tanstack/react-router";
+import { SESSION_KEY } from "@/lib/ledger";
+import { pageHead } from "@/lib/metadata";
+import { AppShell } from "@/components/ledger/shell";
+import { Dashboard } from "@/components/ledger/dashboard";
 export const Route = createFileRoute("/")({
-  component: Index,
+  ssr: false,
+  beforeLoad: () => {
+    if (sessionStorage.getItem(SESSION_KEY) !== "signed-in") throw redirect({ to: "/login" });
+  },
+  head: () =>
+    pageHead(
+      "Dashboard",
+      "Your daily shop overview: customer balances, outstanding credit, collections and recent transactions.",
+    ),
+  component: Home,
 });
-
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
-function Index() {
+function Home() {
+  return <AppShellDashboard />;
+}
+function AppShellDashboard() {
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
+    <AppShell>
+      <Dashboard />
+    </AppShell>
   );
 }
